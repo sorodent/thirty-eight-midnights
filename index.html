@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thirty-Eight Midnights</title>
+  <meta name="description" content="The new year arrives 38 times. Light a firework for every one of them, in about a minute.">
+  <meta name="theme-color" content="#23264a">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23c8371f'/><path fill='%23f8b322' d='M16 3l3 9 9-3-6 7 6 7-9-3-3 9-3-9-9 3 6-7-6-7 9 3z'/></svg>">
+  <link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+  <canvas id="world" tabindex="0" role="application" aria-label="Fireworks. Hold Space to send up a rocket, let go at midnight."></canvas>
+  <section id="title">
+    <h1>Thirty-Eight Midnights</h1>
+    <p>The new year takes 26 hours to get round the world. Here it takes a minute.</p>
+    <p><b>Hold</b> to send up a rocket. <b>Let go</b> when a place meets the midnight line. Longer holds burst bigger.</p>
+    <button id="start">Start</button>
+    <p id="live"></p>
+  </section>
+  <section id="done" aria-live="polite">
+    <div>
+      <h2 id="count"></h2>
+      <p id="detail"></p>
+      <button id="again">Again</button>
+      <button id="save" class="quiet">Save the sheet</button>
+    </div>
+    <canvas id="sheet" role="img"></canvas>
+  </section>
+  <button id="mute" aria-pressed="false">Sound on</button>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{ "name": "thirty-eight-midnights", "private": true, "type": "module", "scripts": { "test": "node --test" } }

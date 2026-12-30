@@ -1,0 +1,53 @@
+@font-face { font-family: "Rozha One"; src: url(fonts/rozha.woff2) format("woff2"); }
+@font-face { font-family: "Saira Condensed"; src: url(fonts/saira.woff2) format("woff2"); }
+:root { color-scheme: only light; --cream: #f7ead0; --ink: #1a1c33; --red: #c8371f; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #23264a; color: var(--ink); font: 20px/1.4 "Saira Condensed", sans-serif; }
+#world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+section { display: none; }
+[data-screen=title] #title { display: block; }
+[data-screen=done] #done { display: grid; }
+
+#title {
+  position: fixed; left: clamp(16px, 5vw, 72px); top: clamp(56px, 9vh, 96px); width: min(410px, calc(100vw - 32px));
+  padding: 26px 28px 22px; background: var(--cream); outline: 2px solid var(--ink); outline-offset: -9px;
+}
+h1, h2 { font: 400 clamp(38px, 11vw, 54px)/0.95 "Rozha One", serif; text-wrap: balance; }
+#title p { margin-top: 14px; }
+b { font-weight: 600; color: var(--red); }
+button {
+  font: 400 26px/1 "Rozha One", serif; color: var(--cream); background: var(--red); border: 0; padding: 13px 26px 15px;
+  margin-top: 18px; cursor: pointer;
+}
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#live { border-top: 2px solid var(--ink); padding-top: 12px; }
+
+#done {
+  position: fixed; inset: 0; overflow: auto; background: var(--ink); color: var(--cream);
+  grid-template-columns: minmax(230px, 320px) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(20px, 4vw, 56px);
+}
+#done p { margin-top: 14px; }
+#done button:focus-visible { outline-color: var(--cream); }
+#done button { margin-right: 10px; }
+.quiet { background: none; box-shadow: inset 0 0 0 2px var(--cream); }
+#sheet { display: block; max-width: 100%; max-height: calc(100vh - 2 * clamp(20px, 4vw, 56px)); justify-self: center; }
+
+#mute { position: fixed; right: 16px; top: 14px; margin: 0; padding: 8px 14px; font: 600 16px/1.2 "Saira Condensed", sans-serif; color: var(--ink); background: var(--cream); }
+
+@media (hover: hover) {
+  button:hover { background: var(--ink); }
+  #done button:hover { background: var(--cream); color: var(--ink); }
+  #mute:hover { background: var(--ink); color: var(--cream); }
+}
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  #title { left: 16px; padding: 20px 22px 18px; }
+  #done { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 64px; gap: 26px; }
+  #sheet { max-height: none; }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  #title { top: 12px; width: 460px; padding: 16px 22px; font-size: 16px; }
+  #title h1 { font-size: 32px; }
+  #title p { margin-top: 6px; }
+  #title button { margin-top: 8px; padding: 8px 20px 10px; }
+}
